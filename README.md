@@ -13,6 +13,16 @@ python -m pip install -r requirements.txt
 mkdir -p data/frames
 ```
 
+## Try the included sample
+
+```sh
+python baseline.py evaluate --labels sample/labels.json
+```
+
+The sample is a cropped and resized road photo by Etha with a manually labeled vehicle. [Photo source and CC0 license](https://commons.wikimedia.org/wiki/File:Car_driving_along_a_road_surrounded_by_trees.jpg)
+
+## Use your own footage
+
 Save a dashcam still as `data/frames/frame.jpg`. If you have the shared MKV and FFmpeg, you can extract a frame using the command below.
 
 ```sh
