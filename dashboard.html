@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparison results</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --ground-truth: #1a7f37;
+      --prediction: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      margin-top: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .run-summary {
+      margin-top: 1.25rem;
+    }
+
+    .run-summary > summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .run-summary .table-wrap {
+      margin-top: 0.65rem;
+    }
+
+    table {
+      width: 100%;
+      max-width: 48rem;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th:not(:first-child),
+    td:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .picker {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .picker label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    select {
+      max-width: 100%;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      background: var(--background);
+      color: inherit;
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .swatch {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+    }
+
+    .swatch-ground-truth {
+      background: var(--ground-truth);
+    }
+
+    .swatch-prediction {
+      background: var(--prediction);
+    }
+
+    .views {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .views.single-view {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .iou {
+      color: var(--muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .image-frame {
+      border: 1px solid var(--border);
+      background: #f6f8fa;
+    }
+
+    .image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .image-frame img[hidden] {
+      display: none;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        padding: 1rem;
+      }
+
+      .views {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="clip-title"></h1>
+      <p class="meta" id="clip-meta" hidden></p>
+    </header>
+
+    <p id="error" role="alert" hidden></p>
+
+    <div class="controls">
+      <div class="picker">
+        <label for="run-picker">Run</label>
+        <select id="run-picker"></select>
+      </div>
+      <div class="picker" id="clip-picker-wrap">
+        <label for="clip-picker">Clip</label>
+        <select id="clip-picker"></select>
+      </div>
+      <div class="picker">
+        <label for="frame-picker">Frame</label>
+        <select id="frame-picker" aria-controls="centreline-view motion-view"></select>
+      </div>
+      <ul class="legend" aria-label="Annotation legend">
+        <li>
+          <span class="swatch swatch-ground-truth" aria-hidden="true"></span>
+          Ground truth
+        </li>
+        <li>
+          <span class="swatch swatch-prediction" aria-hidden="true"></span>
+          Prediction
+        </li>
+      </ul>
+    </div>
+
+    <div class="table-wrap" id="clip-summary">
+      <table>
+        <caption class="visually-hidden">Clip aggregate metrics</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Mean IoU</th>
+            <th scope="col">Accuracy (IoU &gt; 0.5)</th>
+            <th scope="col">First correct sample</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="centreline-row">
+            <th scope="row">Centreline</th>
+            <td id="centreline-mean-iou"></td>
+            <td id="centreline-accuracy"></td>
+            <td id="centreline-first-correct"></td>
+          </tr>
+          <tr id="motion-row">
+            <th scope="row">Motion</th>
+            <td id="motion-mean-iou"></td>
+            <td id="motion-accuracy"></td>
+            <td id="motion-first-correct"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="run-summary" id="run-summary" hidden>
+      <summary>Run summary</summary>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Run aggregate metrics</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Mean IoU</th>
+              <th scope="col">Accuracy (IoU &gt; 0.5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="run-centreline-row">
+              <th scope="row">Centreline</th>
+              <td id="run-centreline-mean-iou"></td>
+              <td id="run-centreline-accuracy"></td>
+            </tr>
+            <tr id="run-motion-row">
+              <th scope="row">Motion</th>
+              <td id="run-motion-mean-iou"></td>
+              <td id="run-motion-accuracy"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="views" id="views">
+      <figure id="centreline-view">
+        <figcaption>
+          <span>Centreline</span>
+          <span class="iou" id="centreline-iou"></span>
+        </figcaption>
+        <div class="image-frame">
+          <img id="centreline-image" alt="">
+        </div>
+      </figure>
+      <figure id="motion-view">
+        <figcaption>
+          <span>Motion</span>
+          <span class="iou" id="motion-iou"></span>
+        </figcaption>
+        <div class="image-frame">
+          <img id="motion-image" alt="">
+        </div>
+      </figure>
+    </div>
+
+    <p class="visually-hidden" id="frame-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script id="comparison-data" type="application/json">__COMPARISON_DATA__</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const get = (id) => document.getElementById(id);
+      const error = get("error");
+      let runs;
+      try {
+        runs = JSON.parse(get("comparison-data").textContent).runs;
+        if (!runs?.length) throw new Error("No runs");
+      } catch {
+        error.textContent = "No results are available.";
+        error.hidden = false;
+        get("run-picker").disabled = true;
+        get("frame-picker").disabled = true;
+        get("clip-picker-wrap").hidden = true;
+        get("clip-summary").hidden = true;
+        get("views").hidden = true;
+        return;
+      }
+
+      const runPicker = get("run-picker");
+      const clipPicker = get("clip-picker");
+      const framePicker = get("frame-picker");
+      const runSummary = get("run-summary");
+      const methods = ["centreline", "motion"];
+      let clip;
+
+      function setOptions(picker, labels) {
+        picker.replaceChildren(...labels.map((label, index) => new Option(label, index)));
+      }
+
+      function renderSummary(summary, prefix = "") {
+        for (const method of methods) {
+          const metric = summary[method];
+          const id = prefix + method;
+          get(id + "-row").hidden = !metric;
+          if (!metric) continue;
+
+          get(id + "-mean-iou").textContent = metric.mean_iou.toFixed(3);
+          get(id + "-accuracy").textContent = (metric.accuracy_iou_gt_0_5 * 100).toFixed(1) + "%";
+          if (!prefix) {
+            get(id + "-first-correct").textContent = metric.first_correct_frame ?? "—";
+          }
+        }
+      }
+
+      function frameLabel(frame) {
+        if (frame.label) return frame.label;
+        return "Frame " + frame.frame_index + " · " + frame.time_seconds.toFixed(2) + " s";
+      }
+
+      function renderFrame() {
+        const frame = clip.frames[Number(framePicker.value)];
+        const label = frameLabel(frame);
+        const status = [label];
+        for (const method of methods) {
+          const result = frame[method];
+          const image = get(method + "-image");
+          if (!result) {
+            image.removeAttribute("src");
+            continue;
+          }
+          const title = method === "motion" ? "Motion" : "Centreline";
+          image.src = result.overlay;
+          image.alt = title + " overlay for " + label;
+          const iou = result.iou.toFixed(3);
+          get(method + "-iou").textContent = "IoU " + iou;
+          status.push(title + " IoU " + iou);
+        }
+        get("frame-status").textContent = status.join(". ");
+      }
+
+      function renderClip() {
+        const run = runs[Number(runPicker.value)];
+        clip = run.clips[Number(clipPicker.value)];
+        get("clip-title").textContent = clip.label;
+        const meta = get("clip-meta");
+        meta.textContent = clip.fps
+          ? `${clip.fps} fps · ${clip.frames.length} labelled / ${clip.video_frame_count} frames`
+          : `${clip.frames.length} labelled frames`;
+        meta.hidden = false;
+
+        renderSummary(clip.summary);
+        const hasMotion = Boolean(clip.summary.motion);
+        get("motion-view").hidden = !hasMotion;
+        get("views").classList.toggle("single-view", !hasMotion);
+        setOptions(framePicker, clip.frames.map(frameLabel));
+        renderFrame();
+      }
+
+      function renderRun() {
+        const run = runs[Number(runPicker.value)];
+        setOptions(clipPicker, run.clips.map((entry) => entry.label));
+        get("clip-picker-wrap").hidden = run.clips.length === 1;
+
+        runSummary.hidden = !run.summary;
+        runSummary.open = false;
+        if (run.summary) renderSummary(run.summary, "run-");
+        renderClip();
+      }
+
+      setOptions(runPicker, runs.map((run) => run.label));
+      runPicker.value = String(runs.length - 1);
+      runPicker.addEventListener("change", renderRun);
+      clipPicker.addEventListener("change", renderClip);
+      framePicker.addEventListener("change", renderFrame);
+      renderRun();
+    })();
+  </script>
+</body>
+</html>

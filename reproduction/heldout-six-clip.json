@@ -1,0 +1,275 @@
+{
+  "publisher_dataset": "https://github.com/monjurulkarim/ROL_Dataset#download",
+  "publisher_subset": "Validation",
+  "screening": {
+    "screened_validation_clips": 169,
+    "retained_clip_count": 6,
+    "eligibility": "Distinct recording, visible same-direction entry into the camera vehicle lane from beside it, positive publisher track with valid pre- and post-entry boxes."
+  },
+  "selection_protocol": "Use the original ROL validation videos. Choose visibly distinct same-direction cut-ins with a positive source track. Estimate entry when the rear midpoint reaches the projected lane divider. Score positive publisher boxes within two seconds before through one second after that frame, skipping missing annotations. Freeze the set and references before inference.",
+  "data_policy": "Publisher videos, feature files, and box arrays are not redistributed. Download from the publisher and verify the recorded SHA-256 hashes.",
+  "label_preparation": "In each ROL .npz file, detection[frame] rows use [track_id, x1, y1, x2, y2, ...] in native pixels. For each frame in evaluation_window inclusive, map {clip_id}_{frame:03d}.jpg to the matching source_track_ids[0] box and skip frames without that track.",
+  "evaluation": {
+    "frame_count": 288,
+    "correct_iou_strictly_above": 0.5,
+    "settings": {
+      "weights": "yolo11n.pt",
+      "device": "cpu",
+      "confidence_threshold": 0.25,
+      "hood_filter": true,
+      "correct_iou_strictly_above": 0.5
+    },
+    "reference_summary": {
+      "centreline": {
+        "correct_frames": 90,
+        "mean_iou": 0.30868616653435627
+      },
+      "motion": {
+        "correct_frames": 136,
+        "mean_iou": 0.4520046901086865
+      }
+    }
+  },
+  "clips": [
+    {
+      "id": "GN_0012_0016",
+      "rol_internal_id": "GN_0012_0016",
+      "source_drive_ids": {
+        "video": "1UFR-mNHULDsdWbk5SmWE4-EgttSpYlYH",
+        "feature": "1i5JG6AEO2kgnaOQvZyp3cVy8i4j8ZFZG"
+      },
+      "source_sha256": {
+        "mp4": "f2d1a483d24b57eced69f025963c6e38e5022c367c464dd77122fe4608ea1a97",
+        "npz": "b57b5bcbcbd839305a1a5df5d107fdf2477a477c3949d6f1d47cc76f428afae3"
+      },
+      "source_track_ids": [
+        14
+      ],
+      "target": "Dark sedan from the right",
+      "lane_entry_frame": 49,
+      "lane_entry_estimate_range": [
+        42,
+        57
+      ],
+      "evaluation_window": [
+        9,
+        69
+      ],
+      "labelled_frames": 54,
+      "labelled_frame_extents": [
+        16,
+        69
+      ],
+      "pre_entry_labelled_frames": 33,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/GN_0012_0016.mp4",
+      "rol_features": "sources/GN_0012_0016.npz",
+      "labels": "labels/GN_0012_0016.json"
+    },
+    {
+      "id": "WNm_0017_0025",
+      "rol_internal_id": "WNm_0017_0025",
+      "source_drive_ids": {
+        "video": "1kCr9wFhHyBFUS8wWH0G0RiZxOnOicZLn",
+        "feature": "11Bwg5IZVogS_M47HEHFjOyyLbMYrj--X"
+      },
+      "source_sha256": {
+        "mp4": "92ee2ddd83bf2f70ca4250fed172bf1776fc4fcb7f49fc3a904f64d81e92a5fe",
+        "npz": "318781ad0252bf04a2ccae86632244d2df675f9154a3a8ed09959f2f23f0a620"
+      },
+      "source_track_ids": [
+        8
+      ],
+      "target": "White sedan from the left",
+      "lane_entry_frame": 32,
+      "lane_entry_estimate_range": [
+        27,
+        38
+      ],
+      "evaluation_window": [
+        0,
+        52
+      ],
+      "labelled_frames": 43,
+      "labelled_frame_extents": [
+        10,
+        52
+      ],
+      "pre_entry_labelled_frames": 22,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/WNm_0017_0025.mp4",
+      "rol_features": "sources/WNm_0017_0025.npz",
+      "labels": "labels/WNm_0017_0025.json"
+    },
+    {
+      "id": "G_55",
+      "rol_internal_id": "G_55",
+      "source_drive_ids": {
+        "video": "1P7qXpslD9CWfJLmGUz3b6fKcAcBcyBO-",
+        "feature": "1CvizYBZHe0ig9CSvJEQPNH_FqpjYOgqx"
+      },
+      "source_sha256": {
+        "mp4": "0522f77df34239152c7786f271ae0bb736e50aec5d113ea5b69fc24a79e48fe7",
+        "npz": "89335ab4343241f3141824c02515a4929d91f284e61a5569ae062df78dd7a0cd"
+      },
+      "source_track_ids": [
+        47
+      ],
+      "target": "Dark sedan from the right",
+      "lane_entry_frame": 56,
+      "lane_entry_estimate_range": [
+        50,
+        63
+      ],
+      "evaluation_window": [
+        16,
+        76
+      ],
+      "labelled_frames": 30,
+      "labelled_frame_extents": [
+        47,
+        76
+      ],
+      "pre_entry_labelled_frames": 9,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/G_55.mp4",
+      "rol_features": "sources/G_55.npz",
+      "labels": "labels/G_55.json"
+    },
+    {
+      "id": "GN_0553_0557",
+      "rol_internal_id": "GN_0553_0557",
+      "source_drive_ids": {
+        "video": "1-ma1FoGb0zEzN-X-ILh_uvcA3ZR2Cl11",
+        "feature": "1-KDsU7Y_BPDO7B3BpdvIp1uwAolx2bwd"
+      },
+      "source_sha256": {
+        "mp4": "13cbb80402b5e2769299c67bb765a9919c597254b3c4b184c5364bbf10524691",
+        "npz": "0c3815438b287e30bce70e6c8edc1347ca45a0fdb124619b22f29d5d54842378"
+      },
+      "source_track_ids": [
+        1
+      ],
+      "target": "Red sports car merging from the right across a painted gore",
+      "lane_entry_frame": 60,
+      "lane_entry_estimate_range": [
+        54,
+        65
+      ],
+      "evaluation_window": [
+        20,
+        80
+      ],
+      "labelled_frames": 61,
+      "labelled_frame_extents": [
+        20,
+        80
+      ],
+      "pre_entry_labelled_frames": 40,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/GN_0553_0557.mp4",
+      "rol_features": "sources/GN_0553_0557.npz",
+      "labels": "labels/GN_0553_0557.json"
+    },
+    {
+      "id": "mmk_134",
+      "rol_internal_id": "0RJPQ_97dcs_002296",
+      "source_drive_ids": {
+        "video": "1bIzsALdnQvKglKVx7d0oq_EobvWj0lGp",
+        "feature": "1r6dFA0QZPHw3XLmf1O3bybWcYb4xPc2W"
+      },
+      "source_sha256": {
+        "mp4": "dc5ab79c58b2e0ece4b36c1920a53ff2e7571ca40feda3356be7229eddba7566",
+        "npz": "c9eb493ca87eefa07abb33640c9a8681765ad218c4efca888f251adabc20ad2c"
+      },
+      "source_track_ids": [
+        44
+      ],
+      "target": "White sedan from the left",
+      "lane_entry_frame": 74,
+      "lane_entry_estimate_range": [
+        68,
+        80
+      ],
+      "evaluation_window": [
+        34,
+        94
+      ],
+      "labelled_frames": 39,
+      "labelled_frame_extents": [
+        56,
+        94
+      ],
+      "pre_entry_labelled_frames": 18,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/mmk_134.mp4",
+      "rol_features": "sources/mmk_134.npz",
+      "labels": "labels/mmk_134.json"
+    },
+    {
+      "id": "monjurul5866",
+      "rol_internal_id": "monjurul5866",
+      "source_drive_ids": {
+        "video": "19OeFU0A7d4g20MQebigtsK0FJKkFjvOn",
+        "feature": "1kLh9Z5l2iDhj0u6HgzdGboJHINcK68Jj"
+      },
+      "source_sha256": {
+        "mp4": "91f4a0dadb9592048400b0092395503850b4364447d9386847d0dd927142ecf7",
+        "npz": "9a81c537f1ee1e78f2a20abfa337b08fed581485f06fe0351bd035bbdfd85293"
+      },
+      "source_track_ids": [
+        3
+      ],
+      "target": "White crossover from the right",
+      "lane_entry_frame": 49,
+      "lane_entry_estimate_range": [
+        42,
+        56
+      ],
+      "evaluation_window": [
+        9,
+        69
+      ],
+      "labelled_frames": 61,
+      "labelled_frame_extents": [
+        9,
+        69
+      ],
+      "pre_entry_labelled_frames": 40,
+      "fps": 20.0,
+      "resolution": [
+        1080,
+        720
+      ],
+      "split": "test",
+      "video": "sources/monjurul5866.mp4",
+      "rol_features": "sources/monjurul5866.npz",
+      "labels": "labels/monjurul5866.json"
+    }
+  ]
+}

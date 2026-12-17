@@ -7,6 +7,8 @@ from os.path import relpath
 from pathlib import Path
 from statistics import mean
 
+from results_dashboard import register_result
+
 
 VEHICLE_CLASSES = {"car", "bus", "truck", "motorcycle"}
 
@@ -82,12 +84,16 @@ def intersection_over_union(prediction, target):
     return intersection / union
 
 
-def choose_vehicle(result, image_width):
+def vehicle_candidates(result):
     candidates = []
     for x1, y1, x2, y2, confidence, class_id in result.boxes.data.cpu().tolist():
         name = result.names[int(class_id)]
         if name in VEHICLE_CLASSES and x1 < x2 and y1 < y2:
             candidates.append({"box": [x1, y1, x2, y2], "confidence": confidence, "class": name})
+    return candidates
+
+
+def centreline_vehicle(candidates, image_width):
     return min(
         candidates,
         key=lambda candidate: (
@@ -96,6 +102,10 @@ def choose_vehicle(result, image_width):
         ),
         default=None,
     )
+
+
+def choose_vehicle(result, image_width):
+    return centreline_vehicle(vehicle_candidates(result), image_width)
 
 
 def draw_box(image, box, caption, color, *, ground_truth=False):
@@ -153,6 +163,8 @@ def evaluate(args):
     print(f"Mean IoU: {summary['mean_iou']:.3f}")
     print(f"Accuracy (IoU > 0.5): {summary['accuracy_iou_gt_0_5']:.1%}")
     print(f"Saved metrics to {output}")
+    dashboard = register_result(output)
+    print(f"Dashboard: {dashboard}")
 
 
 def main():

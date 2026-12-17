@@ -4,3 +4,4 @@
 *.pt
 __pycache__/
 .DS_Store
+/FINAL_REPORT_NOTES.md
